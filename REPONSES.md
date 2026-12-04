@@ -126,3 +126,11 @@ Donc, le Service assure la communication interne avec les Pods, tandis que la Ro
 
 # Q17
 La première Route ne contenait aucune configuration TLS, elle pouvait donc traiter les requêtes HTTP, mais pas les connexions HTTPS. Le problème ne venait pas des Pods ni de FastAPI, mais de la configuration de la Route.
+
+# tableau - partie 8
+| Élément | Commande / endroit | Valeur « avant » | Valeur « après » |
+| :--- | :--- | :--- | :--- |
+| **Message de l'API** | `curl https://<HOST>/` | `{"message":"the server is now active"}` | `{"message":"Bonjour de Chaymaa - version 2"}` |
+| **Tag de l'image déployée** | `oc get deployment fastapi-deployment -n chaymaa09-dev -o jsonpath='{.spec.template.spec.containers[0].image}'` | `chaymaa04/fastapi-app:6e4ecc9` | `chaymaa04/fastapi-app:0394f9d` |
+| **Noms des pods** | `oc get pods -n chaymaa09-dev` | `fastapi-deployment-55f9d559fd-bfzs6`<br>`fastapi-deployment-55f9d559fd-x7d5b` | `fastapi-deployment-59b7b486d6-9nxm7`<br>`fastapi-deployment-59b7b486d6-ztf76` |
+| **Historique des révisions** | `oc rollout history deployment/fastapi-deployment -n chaymaa09-dev` | `deployment.apps/fastapi-deployment`<br>`REVISION  CHANGE-CAUSE`<br>`1         <none>`<br>`2         <none>`<br>`4         <none>`<br>`6         <none>`<br>`8         <none>`<br>`10        <none>`<br>`12        <none>`<br>`14        <none>`<br>`15        <none>`<br>`16        <none>` | `deployment.apps/fastapi-deployment`<br>`REVISION  CHANGE-CAUSE`<br>`2         <none>`<br>`4         <none>`<br>`6         <none>`<br>`8         <none>`<br>`10        <none>`<br>`12        <none>`<br>`14        <none>`<br>`16        <none>`<br>`18        <none>`<br>`21        <none>`<br>`22        <none>` |

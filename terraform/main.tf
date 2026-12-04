@@ -34,7 +34,7 @@ resource "kubernetes_config_map" "app_config" {
   }
 
   data = {
-    APP_NAME = "api-chaymaa" 
+    APP_NAME    = "api-chaymaa"
     ENVIRONMENT = "production"
   }
 }
