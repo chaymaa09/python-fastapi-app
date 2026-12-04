@@ -79,3 +79,4 @@ Le fichier est copié avant l'installation des dépendances pour profiter du cac
 L'utilisateur appuser permet d'exécuter le conteneur avec des privilèges limités au lieu de root, cela réduit les risques de sécurité. C'est aussi important dans OpenShift car il applique des règles de sécurité plus strictes pour éviter l'exécution de conteneurs avec des privilèges administrateur.
 
 # Q5
+Le job k8s-validate détecte les erreurs de structure dans les manifestes Kubernetes grâce à kubeconform, cela évite d'envoyer des configurations incorrectes au cluster et de provoquer des erreurs de déploiement, donc c'est mieux de les détecter avant le déploiement pour réduire les risques et éviter des interruptions de service.
