@@ -100,14 +100,11 @@ jobs:
           kubectl config current-context
 
       - name: Appliquer les manifestes Kubernetes
+        env:
+          APP_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/fastapi-app:${{ needs.docker-build-push.outputs.image_tag }}
         run: |
-          kubectl apply -f k8s/
-
-      - name: Mettre à jour l'image du conteneur
-        run: |
-          kubectl set image deployment/fastapi-deployment \
-            fastapi=${{ secrets.DOCKERHUB_USERNAME }}/fastapi-app:${{ needs.docker-build-push.outputs.image_tag }} \
-            -n chaymaa09-dev
+          kubectl apply -f k8s/service.yml -f k8s/route.yml
+          sed "s|image: .*|image: ${APP_IMAGE}|" k8s/deployment.yml | kubectl apply -f -
 
       - name: Suivre l'état du déploiement (Rollout Status)
         run: |
@@ -125,4 +122,5 @@ jobs:
       - name: Retour arrière automatique en cas d'échec
         if: failure()
         run: |
-          kubectl rollout undo deployment/fastapi-deployment -n "$NAMESPACE"
+          kubectl rollout undo deployment/fastapi-deployment -n chaymaa09-dev
+          kubectl rollout status deployment/fastapi-deployment -n chaymaa09-dev --timeout=120s
