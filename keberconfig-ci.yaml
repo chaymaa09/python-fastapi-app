@@ -14,4 +14,4 @@ kind: Config
 users:
 - name: chaymaa09/api-rm2-thpm-p1-openshiftapps-com:6443
   user:
-    token: sha256~kQmYDOku4bTwRcD1QpH0dcd2GrSqsJiXbyYbuhdazjc
+    token: sha256~K4Q4u6Ngu9d8AAAjTtz-zTtiPqclfpYAV2lj0e6Y6Nc
