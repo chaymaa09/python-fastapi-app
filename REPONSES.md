@@ -77,3 +77,5 @@ Le fichier est copié avant l'installation des dépendances pour profiter du cac
 
 # Q4
 L'utilisateur appuser permet d'exécuter le conteneur avec des privilèges limités au lieu de root, cela réduit les risques de sécurité. C'est aussi important dans OpenShift car il applique des règles de sécurité plus strictes pour éviter l'exécution de conteneurs avec des privilèges administrateur.
+
+# Q5
