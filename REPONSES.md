@@ -89,3 +89,18 @@ Le tag SHA permet d'identifier précisément chaque version de l'image et facili
 
 # Q8 
 id: meta donne un identifiant à cette étape pour pouvoir récupérer ses outputs puis on écrit la valeur dans $GITHUB_OUTPUT pour qu'on puisee faire passer les variables entre les steps, ensuite, au niveau du job docker-build-push, elle est exposée sous le nom image_tag grâce au mot-clé outputs. Enfin, un autre job peut récupérer cette valeur en déclarant needs: docker-build-push, puis en utilisant needs.docker-build-push.outputs.image_tag.
+
+# Q9
+- terraform validate vérifie la cohérence syntaxique de la configuration sans accéder au cluster. 
+- terraform plan prépare les changements en comparant la configuration à l'état connu et à la réalité des ressources
+c'est terraform plan qui nécessite l'accès au cluster avec le provider Kubernetes.
+
+# Q10
+-auto-approve permet à GitHub Actions d'appliquer les changements sans attendre une confirmation interactive. 
+Le fichier de plan généré avec terraform plan -out=tfplan est un garde-fou, car Terraform applique précisément le plan préparé.
+
+# Q11
+C'est parce que le state de terraform a disparu, donc il a oublié qu'il avait déjà créé la ConfigMap, alors il a essayé de la recréer, ce qui a entraîné une erreur. Le state contient les informations qui permettent de suivre les ressources gérées et leur correspondance avec la configuration Terraform.
+
+# Q12
+Il est stocké dans un Secret Kubernetes du namespace OpenShift grâce au backend kubernetes, ce qui permet de sécuriser les informations sensibles, il peut contenir des informations sur l'infrastructure.
