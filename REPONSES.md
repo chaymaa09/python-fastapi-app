@@ -151,3 +151,6 @@ La commande oc rollout undo restaure la précédente révision du deploiement di
 - git revert HEAD
 - git push origin main
 pour corriger le code et d'éviter que la prochaine exécution du pipeline redéploie la meme version.
+
+# Lien d'app
+- https://fastapi-route-chaymaa09-dev.apps.rm2.thpm.p1.openshiftapps.com/
