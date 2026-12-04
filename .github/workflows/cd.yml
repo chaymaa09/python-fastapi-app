@@ -49,6 +49,9 @@ jobs:
     defaults:
       run:
         working-directory: ./terraform
+    env:
+      TF_VAR_namespace_name: ${{ vars.OPENSHIFT_NAMESPACE }}
+      KUBE_NAMESPACE: ${{ vars.OPENSHIFT_NAMESPACE }}
 
     steps:
       - name: Récupérer le code
