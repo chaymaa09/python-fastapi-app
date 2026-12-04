@@ -104,3 +104,14 @@ C'est parce que le state de terraform a disparu, donc il a oublié qu'il avait d
 
 # Q12
 Il est stocké dans un Secret Kubernetes du namespace OpenShift grâce au backend kubernetes, ce qui permet de sécuriser les informations sensibles, il peut contenir des informations sur l'infrastructure.
+
+# Q13
+- La readinessProbe vérifie si l'application est prête à recevoir des requêtes, et si elle échoue, Kubernetes retire temporairement le Pod des endpoints du Service afin qu'il ne reçoive plus de trafic.
+c'est celui qui empêche un Pod défectueux de recevoir du trafic.
+- La livenessProbe vérifie si le conteneur fonctionne toujours. Si elle échoue de manière répétée, Kubernetes redémarre le conteneur.
+
+# Q14
+Il signifie que Kubernetes ne doit supprimer aucun Pod disponible avant qu'un nouveau Pod soit prêt, donc on conserve le nombre deux Pods disponibles pendant un déploiement progressif et on limite les interruptions de service pour les utilisateurs.
+
+# Q15
+Le job k8s-deploy doit récupérer le tag de l'image Docker grâce à  needs.docker-build-push.outputs.image_tag donc même si terraform-infra dépend déjà de docker-build-push, cette dépendance indirecte ne permet pas à k8s-deploy d'accéder directement aux outputs du job Docker. 
