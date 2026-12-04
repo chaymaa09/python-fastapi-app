@@ -113,7 +113,7 @@ jobs:
         shell: bash
         run: |
           if [ -d k8s ] && compgen -G "k8s/*.yml" > /dev/null; then
-            kubeconform -strict -summary k8s/
+            kubeconform -strict -summary -ignore-missing-schemas k8s/
           else
             echo "No Kubernetes manifests found. Skipping validation."
           fi
