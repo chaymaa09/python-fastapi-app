@@ -2,8 +2,10 @@
 terraform {
   required_version = ">= 1.9.0"
 
+  
   backend "kubernetes" {
-    secret_suffix = "fastapi-state"
+    secret_suffix = "state"
+    namespace     = "chaymaa09-dev"
     config_path   = "~/.kube/config"
   }
 
@@ -20,7 +22,6 @@ terraform {
 provider "kubernetes" {
   config_path    = "~/.kube/config"
   config_context = "chaymaa09-dev/api-rm2-thpm-p1-openshiftapps-com:6443/chaymaa09"
-  insecure       = true
 }
 
 variable "namespace_name" {
