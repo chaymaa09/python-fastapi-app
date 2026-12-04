@@ -154,3 +154,6 @@ pour corriger le code et d'éviter que la prochaine exécution du pipeline redé
 
 # Lien d'app
 - https://fastapi-route-chaymaa09-dev.apps.rm2.thpm.p1.openshiftapps.com/
+
+# Lien dockerhub
+- https://hub.docker.com/r/chaymaa04/fastapi-app
