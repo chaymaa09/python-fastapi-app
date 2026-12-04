@@ -122,6 +122,7 @@ jobs:
           sleep 3
           curl -f http://localhost:8080/docs || (cat /tmp/port-forward.log && echo "Échec du Smoke Test" && exit 1)
       
-      - name: Afficher l'URL publique
+      - name: Retour arrière automatique en cas d'échec
+        if: failure()
         run: |
-          echo "Application : http://$(kubectl get route fastapi-route -n "$NAMESPACE" -o jsonpath='{.spec.host}')"
+          kubectl rollout undo deployment/fastapi-deployment -n "$NAMESPACE"
