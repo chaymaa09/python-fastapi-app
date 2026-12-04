@@ -80,3 +80,12 @@ L'utilisateur appuser permet d'exécuter le conteneur avec des privilèges limit
 
 # Q5
 Le job k8s-validate détecte les erreurs de structure dans les manifestes Kubernetes grâce à kubeconform, cela évite d'envoyer des configurations incorrectes au cluster et de provoquer des erreurs de déploiement, donc c'est mieux de les détecter avant le déploiement pour réduire les risques et éviter des interruptions de service.
+
+# Q6
+github.event.workflow_run.head_sha permet de récupérer exactement le commit qui a déclenché la CI, pour que le CD puisse s'assurer d'utiliser la bonne version du code. sans sha, le CD pourrait récupérer un commit plus récent si un autre push arrivait pendant son exécution.
+
+# Q7
+Le tag SHA permet d'identifier précisément chaque version de l'image et facilite le retour arrière, alors que le tag latest permet de désigner la dernière image publiée, c'est pratique quand on veut toujours utiliser la version la plus récente, mais cela peut poser des problèmes si une nouvelle version introduit des bugs ou des changements inattendus. Le tag SHA est donc plus stable pour le déploiement en production.
+
+# Q8 
+id: meta donne un identifiant à cette étape pour pouvoir récupérer ses outputs puis on écrit la valeur dans $GITHUB_OUTPUT pour qu'on puisee faire passer les variables entre les steps, ensuite, au niveau du job docker-build-push, elle est exposée sous le nom image_tag grâce au mot-clé outputs. Enfin, un autre job peut récupérer cette valeur en déclarant needs: docker-build-push, puis en utilisant needs.docker-build-push.outputs.image_tag.
