@@ -64,3 +64,16 @@ max parallel permet de :
 - limiter le nombre de jobs simultanés et de contrôler la consommation des ressources et des runners GitHub Actions.
 
 - éviter de lancer trop de jobs simultanément pour réduire la surcharge de l'infrastructure CI/CD et de mieux répartir les ressources disponibles.
+
+# Réponses aux questions du TP-06 Déploiement continu (CD) d'une API FastAPI sur OpenShift
+# Q1
+kind utilisé dans GitHub Actions est éphémère car il est créé au début du workflow et supprimé à la fin de son exécution, il ne permet pas de vérifier qu'une application reste accessible après l'exécution du workflow. OpenShift Developer Sandbox fournit un environnement Kubernetes distant et persistant, avec une URL publique.
+
+# Q2
+Le kubeconfig contient des informations sensibles d'authentification (token), donc il doit être stocké dans un secret GitHub et non dans le dépôt. Un secret est destiné aux données confidentielles et sa valeur est masquée dans les logs, tandis qu'une variable sert à stocker des paramètres non sensibles comme le nom du namespace.
+
+# Q3 
+Le fichier est copié avant l'installation des dépendances pour profiter du cache Docker, donc une modification du code ne nécessite pas de réinstaller toutes les dépendances.
+
+# Q4
+L'utilisateur appuser permet d'exécuter le conteneur avec des privilèges limités au lieu de root, cela réduit les risques de sécurité. C'est aussi important dans OpenShift car il applique des règles de sécurité plus strictes pour éviter l'exécution de conteneurs avec des privilèges administrateur.

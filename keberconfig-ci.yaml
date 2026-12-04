@@ -1,0 +1,17 @@
+apiVersion: v1
+clusters:
+- cluster:
+    server: https://api.rm2.thpm.p1.openshiftapps.com:6443
+  name: api-rm2-thpm-p1-openshiftapps-com:6443
+contexts:
+- context:
+    cluster: api-rm2-thpm-p1-openshiftapps-com:6443
+    namespace: chaymaa09-dev
+    user: chaymaa09/api-rm2-thpm-p1-openshiftapps-com:6443
+  name: chaymaa09-dev/api-rm2-thpm-p1-openshiftapps-com:6443/chaymaa09
+current-context: chaymaa09-dev/api-rm2-thpm-p1-openshiftapps-com:6443/chaymaa09
+kind: Config
+users:
+- name: chaymaa09/api-rm2-thpm-p1-openshiftapps-com:6443
+  user:
+    token: sha256~kQmYDOku4bTwRcD1QpH0dcd2GrSqsJiXbyYbuhdazjc
