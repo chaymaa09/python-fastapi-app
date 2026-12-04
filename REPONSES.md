@@ -136,4 +136,18 @@ La première Route ne contenait aucune configuration TLS, elle pouvait donc trai
 | **Historique des révisions** | `oc rollout history deployment/fastapi-deployment -n chaymaa09-dev` | `deployment.apps/fastapi-deployment`<br>`REVISION  CHANGE-CAUSE`<br>`1         <none>`<br>`2         <none>`<br>`4         <none>`<br>`6         <none>`<br>`8         <none>`<br>`10        <none>`<br>`12        <none>`<br>`14        <none>`<br>`15        <none>`<br>`16        <none>` | `deployment.apps/fastapi-deployment`<br>`REVISION  CHANGE-CAUSE`<br>`2         <none>`<br>`4         <none>`<br>`6         <none>`<br>`8         <none>`<br>`10        <none>`<br>`12        <none>`<br>`14        <none>`<br>`16        <none>`<br>`18        <none>`<br>`21        <none>`<br>`22        <none>` |
 
 
+# Q18
+il utilise le déclencheur workflow_run, qui s'exécute lorsque le workflow CI est terminé, même si celui-ci a échoué. Cependant, ses jobs ne s'exécutent que si la CI a réussi, et c'est pour ca CD apparaît dans GitHub Actions, mais ses jobs sont ignorés.
+
 # Q19
+Les variables d'une ConfigMap sont chargées au démarrage du conteneur donc lorsque Terraform modifie la ConfigMap, les conteneurs déjà en fonctionnement conservent leurs anciennes valeurs et le nouveau titre ne devient visible qu'à l'issue du redémarrage ou du remplacement des Pods.
+
+
+# Q20.
+Si les nouveaux Pods ne deviennent pas prêts dans le délai de 120 secondes, la commande kubectl rollout status échoue et le job Kubernetes du workflow CD devient rouge, mais les utilisateurs ne voient pas l'erreur car Kubernetes conserve les anciens Pods disponibles pendant la mise à jour grâce à maxUnavailable: 0 et à la readinessProbe, cela veut dire que le trafic continue donc d'être dirigé vers les Pods fonctionnels.
+
+# Q21. 
+La commande oc rollout undo restaure la précédente révision du deploiement directement dans OpenShift, mais elle ne modifie pas le code source dans le dépôt GitHub, donc il faut annuler également le commit défectueux avec :
+- git revert HEAD
+- git push origin main
+pour corriger le code et d'éviter que la prochaine exécution du pipeline redéploie la meme version.
