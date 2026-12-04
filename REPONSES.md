@@ -115,3 +115,14 @@ Il signifie que Kubernetes ne doit supprimer aucun Pod disponible avant qu'un no
 
 # Q15
 Le job k8s-deploy doit récupérer le tag de l'image Docker grâce à  needs.docker-build-push.outputs.image_tag donc même si terraform-infra dépend déjà de docker-build-push, cette dépendance indirecte ne permet pas à k8s-deploy d'accéder directement aux outputs du job Docker. 
+
+# Q16
+- Service :  fournit une adresse réseau interne et stable permettant de communiquer avec les Pods, même lorsque leurs adresses IP changent.
+
+- Route : route OpenShift expose ce Service à l'extérieur du cluster grâce à une URL publique accessible depuis un navigateur.
+
+Donc, le Service assure la communication interne avec les Pods, tandis que la Route permet aux utilisateurs externes d'accéder à l'application.
+
+
+# Q17
+La première Route ne contenait aucune configuration TLS, elle pouvait donc traiter les requêtes HTTP, mais pas les connexions HTTPS. Le problème ne venait pas des Pods ni de FastAPI, mais de la configuration de la Route.
